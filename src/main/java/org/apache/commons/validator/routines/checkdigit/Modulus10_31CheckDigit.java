@@ -53,7 +53,7 @@ public class Modulus10_31CheckDigit extends ModulusCheckDigit implements IsoIecC
         super(MODULUS_10);
     }
 
-    /** Weighting given to digits depending on their right position */
+    /** Weighting given to digits depending on their left position */
     private static final int[] POSITION_WEIGHT = {3, 1};
 
     /**
