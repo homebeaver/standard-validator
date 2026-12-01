@@ -167,6 +167,7 @@ public final class ModulusTenCheckDigit extends ModulusCheckDigit {
      * @param sumWeightedDigits {@code true} if sum the digits of the weighted value
      */
     public ModulusTenCheckDigit(final int[] positionWeight, final boolean useRightPos, final boolean sumWeightedDigits) {
+        super();
         this.positionWeight = Arrays.copyOf(positionWeight, positionWeight.length);
         this.useRightPos = useRightPos;
         this.sumWeightedDigits = sumWeightedDigits;
@@ -186,7 +187,13 @@ public final class ModulusTenCheckDigit extends ModulusCheckDigit {
         if (GenericValidator.isBlankOrNull(code) || !isAsciiDigit(code.charAt(code.length() - 1))) {
             return false;
         }
-        return super.isValid(code);
+        //return super.isValid(code);
+        try {
+            final String cd = calculate(code.substring(0, code.length() - 1));
+            return code.endsWith(cd);
+        } catch (final CheckDigitException ex) {
+            return false;
+        }
     }
 
     /**
@@ -236,6 +243,7 @@ public final class ModulusTenCheckDigit extends ModulusCheckDigit {
         if (sumWeightedDigits) {
             weightedValue = sumDigits(weightedValue);
         }
+//      System.out.println("use "+(useRightPos?"right":"left") + " v="+charValue + " leftPos="+leftPos  + " rightPos="+rightPos + " weight="+weight + " weightedValue="+weightedValue);
         return weightedValue;
     }
 }
