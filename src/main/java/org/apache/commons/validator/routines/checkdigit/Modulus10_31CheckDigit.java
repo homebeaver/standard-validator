@@ -35,6 +35,7 @@ import org.apache.commons.validator.GenericValidator;
  * @author EUG https://github.com/homebeaver
  * @since 2.11.1
  */
+@Deprecated
 public class Modulus10_31CheckDigit extends ModulusCheckDigit implements IsoIecConstants {
 
     private static final long serialVersionUID = 4323034939957138801L;
