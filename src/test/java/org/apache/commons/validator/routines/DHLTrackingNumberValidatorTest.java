@@ -30,6 +30,7 @@ public class DHLTrackingNumberValidatorTest {
 
      private final String[] validFormat = { "00340433836214454077"
         , "6486005945" // DHL Express
+        , "31822838516", "31848116462" // Allegro Kurier - DHL eCommerce (PL)
     };
 
     private final String[] invalidFormat = { null, "" // empty

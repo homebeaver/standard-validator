@@ -16,13 +16,14 @@
  */
 package org.apache.commons.validator.routines;
 
-import org.apache.commons.validator.routines.checkdigit.Modulus10_31CheckDigit;
 import org.apache.commons.validator.routines.checkdigit.Modulus7CheckDigit;
+import org.apache.commons.validator.routines.checkdigit.ModulusTenCheckDigit;
 
 /**
  * DHL tracking number Validator.
  * <p>
- * There are two formats, a 20-digit number and a 10-digit Express tracking number.
+ * There some formats, a 20-digit number and a 10-digit Express tracking number
+ * and a 11-digit number for Allegro Kurier - DHL eCommerce (PL)
  * </p>
  * <p>
  * Example: <br>
@@ -30,21 +31,26 @@ import org.apache.commons.validator.routines.checkdigit.Modulus7CheckDigit;
  *  see <a href="https://franken-magazin.de/blog/00340-paket/">franken-magazin.de/blog</a>
  * <br>
  * <code>6486005945</code> DHL Express
+ * <br>
+ * <code>31822838516</code> DHL eCommerce
  * </p>
  */
 public class DHLTrackingNumberValidator {
 
     private static final String DHL_EXPRESS_REGEX = "(\\d{10})";
     private static final String DHL_00340_REGEX = "(\\d{20})";
+    private static final String DHL_318_REGEX = "(\\d{11})"; // Allegro Kurier - DHL eCommerce starts with 318
 
     private static final int DHL_EXPRESS_LEN = 10;
     private static final int DHL_00340_LEN = 20;
+    private static final int DHL_318_LEN = 11;
 
     /** The singleton instance which uses the default formats */
     private static final DHLTrackingNumberValidator DEFAULT_DHL_VALIDATOR = new DHLTrackingNumberValidator();
 
     private final CodeValidator expressValidator = new CodeValidator(DHL_EXPRESS_REGEX, DHL_EXPRESS_LEN, Modulus7CheckDigit.getInstance());
-    private final CodeValidator dhl00340Validator = new CodeValidator(DHL_00340_REGEX, DHL_00340_LEN, Modulus10_31CheckDigit.getInstance());
+    private final CodeValidator dhl00340Validator = new CodeValidator(DHL_00340_REGEX, DHL_00340_LEN, new ModulusTenCheckDigit(new int[] { 3, 1 }));
+    private final CodeValidator dhl318Validator = new CodeValidator(DHL_318_REGEX, DHL_318_LEN, new ModulusTenCheckDigit(new int[] { 4, 9 }));
 
     /**
      * Return a singleton instance of the validator using the default formats
@@ -62,7 +68,7 @@ public class DHLTrackingNumberValidator {
      * @return {@code true} if a valid ISBN-10 or ISBN-13 code, otherwise {@code false}.
      */
     public boolean isValid(final String code) {
-        return isValidDHLExpress(code) || isValidDHL00340(code);
+        return isValidDHLExpress(code) || isValidDHL00340(code) || isValidDHL318(code) ;
     }
 
     private boolean isValidDHLExpress(final String code) {
@@ -75,6 +81,10 @@ public class DHLTrackingNumberValidator {
 
     private boolean isValidDHL00340(final String code) {
         return dhl00340Validator.isValid(code) && code.length()==DHL_00340_LEN;
+    }
+
+    private boolean isValidDHL318(final String code) {
+        return dhl318Validator.isValid(code) && code.length()==DHL_318_LEN;
     }
 
 }
