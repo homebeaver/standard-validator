@@ -31,9 +31,7 @@ class Modulus10_31CheckDigitTest extends AbstractCheckDigitTest {
      */
     @BeforeEach
     protected void setUp() {
-//        routine = Modulus10_31CheckDigit.getInstance();
-//      same to:
-        routine = new ModulusTenCheckDigit(new int[] { 3, 1 }, false);
+        routine = new ModulusTenCheckDigit(new int[] { 3, 1 });
         valid = new String[] { BEISPIEL1 , BEISPIEL2
             , "00340434639972584579" // fast erfunden
             , "34000434639972584579" // 34 und 00 vertauscht
