@@ -35,6 +35,8 @@ class Modulus10_31CheckDigitTest extends AbstractCheckDigitTest {
         valid = new String[] { BEISPIEL1 , BEISPIEL2
             , "00340434639972584579" // fast erfunden
             , "34000434639972584579" // 34 und 00 vertauscht
+            , "09133131530724" // Hermes/DHL aus https://de.wikipedia.org/wiki/Sendungsverfolgung#Trackingnummern
+            , "09133131230723" // Hermes/DHL aus https://www.paketda.de/firmenkunden/paket-pruefziffern.html#2aus5interleaved
             , "116" // 10 - (3+1)
             , "310"
             };

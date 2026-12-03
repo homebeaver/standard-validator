@@ -34,6 +34,7 @@ class Modulus10_31GLSCheckDigitTest extends AbstractCheckDigitTest {
         routine = Modulus10_31GLSCheckDigit.getInstance();
         valid = new String[] { BEISPIEL1 
             , BEISPIEL2
+            , "641012345674" // https://www.paketda.de/firmenkunden/paket-pruefziffern.html#gls
             , "481537858033" // fast erfunden
             , "123456789011"
             , "901234567897"

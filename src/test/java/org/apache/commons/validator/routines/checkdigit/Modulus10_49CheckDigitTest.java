@@ -56,6 +56,7 @@ use right v=0 leftPos=3 rightPos=2 weight=9 weightedValue=0
 */
         valid = new String[] { BEISPIEL1 , BEISPIEL2
             , "31842305674" // erfunden, validiert mit https://mojdhl.pl/sprawdz/szczegoly-paczki
+            , "201298452277", "186718204451" // https://www.paketda.de/firmenkunden/paket-pruefziffern.html#dhl12stellig
             , "117" // 2*10 - (4+9)
             , "320" // 3*10 - (12+18)
             , "3200"// 3*10 - (12+18+0)
