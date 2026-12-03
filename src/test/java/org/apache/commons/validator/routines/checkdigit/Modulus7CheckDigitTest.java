@@ -33,6 +33,7 @@ public class Modulus7CheckDigitTest extends AbstractCheckDigitTest {
     protected void setUp() {
         routine = Modulus7CheckDigit.getInstance();
         valid = new String[] {"6486005945"
+            , "4570115863" // aus https://www.paketda.de/firmenkunden/paket-pruefziffern.html#dhl10stellig
             , "70"
             , "9999999999999999990"
             };
