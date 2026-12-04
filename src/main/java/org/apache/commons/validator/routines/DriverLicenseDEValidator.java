@@ -109,15 +109,15 @@ P 16 DE-TH Thüringen
     }
 
     /**
-     * Checks the code is valid IMO number.
+     * Checks the code is valid german driver license number.
      *
      * @param code The code to validate.
-     * @return A IMO number code with prefix removed if valid, otherwise {@code null}.
+     * @return the number with suffix removed if valid, otherwise {@code null}.
      */
     public Object validate(final String code) {
         final Object validate = VALIDATOR.validate(code); // validate trims the input
         if (validate != null) {
-            return VALIDATOR.getCheckDigit().isValid(code.substring(0, code.length()-1));
+            return VALIDATOR.isValid(code) ? code.substring(0, code.length()-1) : null;
         }
         return validate;
     }

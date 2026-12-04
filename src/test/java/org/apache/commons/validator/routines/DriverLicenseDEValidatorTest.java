@@ -16,7 +16,9 @@
  */
 package org.apache.commons.validator.routines;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.apache.commons.validator.AbstractCommonTest;
@@ -28,15 +30,16 @@ import org.junit.jupiter.api.Test;
 //extends AbstractCommonTest to init apache Logging interface LOG
 public class DriverLicenseDEValidatorTest extends AbstractCommonTest {
 
-    private final String[] validLeitwegFormat = new String[] {
+    static private final String VALID = "B072RRE2I55"; // aus https://de.wikipedia.org/wiki/F%C3%BChrerscheinnummer
+    static private final String INVALID = VALID + "\n"; // plus new line
+    private final String[] validFormat = new String[] {
         "E021AB37X11", // File:DE Licence 2021 Front.jpg mit prefix E und sufix 1
-        "B072RRE2I55", // aus https://de.wikipedia.org/wiki/F%C3%BChrerscheinnummer
+        VALID, 
     };
 
-    private final String[] invalidLeitwegFormat = new String[] {
+    private final String[] invalidFormat = new String[] {
         "Z021AB37X11", // invalid "Z" prefix
         "E021AB37X1*", // invalid suffix "*"
-        "B072RRE2I55\n", // plus new line
         "",
         null
     };
@@ -45,7 +48,7 @@ public class DriverLicenseDEValidatorTest extends AbstractCommonTest {
 
     @Test
     public void testValid() {
-        for (String f : validLeitwegFormat) {
+        for (String f : validFormat) {
             if (log instanceof org.apache.commons.logging.impl.Jdk14Logger julLogger) {
                 julLogger.getLogger().config("testValid() Code=[" + f + "]");
             }
@@ -55,8 +58,24 @@ public class DriverLicenseDEValidatorTest extends AbstractCommonTest {
 
     @Test
     public void testInValid() {
-        for (String f : invalidLeitwegFormat) {
+        for (String f : invalidFormat) {
             assertFalse(VALIDATOR.isValid(f), f);
+        }
+        assertFalse(VALIDATOR.isValid(INVALID), INVALID);
+    }
+
+
+    @Test
+    public void testValidate() {
+        for (final String f : validFormat) {
+            Object o = VALIDATOR.validate(f);
+            if (log instanceof org.apache.commons.logging.impl.Jdk14Logger julLogger) {
+                julLogger.getLogger().config("testValidate() Code=[" + f + "] returns "+o);
+            }
+            assertEquals(VALIDATOR.validate(f), f.substring(0, f.length()-1));
+        }
+        for (final String f : invalidFormat) {
+            assertNull(VALIDATOR.validate(f));
         }
     }
 
