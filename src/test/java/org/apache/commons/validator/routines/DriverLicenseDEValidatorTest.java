@@ -64,7 +64,6 @@ public class DriverLicenseDEValidatorTest extends AbstractCommonTest {
         assertFalse(VALIDATOR.isValid(INVALID), INVALID);
     }
 
-
     @Test
     public void testValidate() {
         for (final String f : validFormat) {
@@ -72,7 +71,7 @@ public class DriverLicenseDEValidatorTest extends AbstractCommonTest {
             if (log instanceof org.apache.commons.logging.impl.Jdk14Logger julLogger) {
                 julLogger.getLogger().config("testValidate() Code=[" + f + "] returns "+o);
             }
-            assertEquals(VALIDATOR.validate(f), f.substring(0, f.length()-1));
+            assertEquals(o, f.substring(0, f.length()-1));
         }
         for (final String f : invalidFormat) {
             assertNull(VALIDATOR.validate(f));
