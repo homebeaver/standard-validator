@@ -28,6 +28,9 @@ import org.apache.commons.validator.routines.checkdigit.ModulusTenCheckDigit;
  * <code>1Z963V54DK46309411</code> 
  *  see <a href="https://www.paketda.de/firmenkunden/paket-pruefziffern.html#ups">paketda.de by Steffen Persiel</a>
  * </p>
+ * 
+ * @author EUG https://github.com/homebeaver
+ * @since 2.11.1
  */
 public class UPSTrackingNumberValidator {
 // 1Z[6 Zeichen Kundennummer des Senders][2 Service code][7 laufende Nummer][Prüfziffer] 

@@ -20,6 +20,9 @@ import org.junit.jupiter.api.BeforeEach;
 
 /**
  * UPS Check Digit Test.
+ * 
+ * @author EUG https://github.com/homebeaver
+ * @since 2.11.1
  */
 class UPSCheckDigitTest extends AbstractCheckDigitTest {
 

@@ -26,6 +26,9 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Tests {@link UPSTrackingNumberValidator}.
+ * 
+ * @author EUG https://github.com/homebeaver
+ * @since 2.11.1
  */
 //extends AbstractCommonTest to init apache Logging interface LOG
 public class UPSTrackingNumberValidatorTest extends AbstractCommonTest {
