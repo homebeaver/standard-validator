@@ -16,7 +16,9 @@
  */
 package org.apache.commons.validator.routines;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.apache.commons.validator.AbstractCommonTest;
@@ -63,6 +65,20 @@ public class LeitwegValidatorTest extends AbstractCommonTest {
     public void testInValid() {
         for (String f : invalidLeitwegFormat) {
             assertFalse(VALIDATOR.isValid(f), f);
+        }
+    }
+
+    @Test
+    public void testValidate() {
+        for (final String f : validLeitwegFormat) {
+            Object o = VALIDATOR.validate(f);
+            if (log instanceof org.apache.commons.logging.impl.Jdk14Logger julLogger) {
+                julLogger.getLogger().config("testValidate() Code=[" + f + "] returns "+o);
+            }
+            assertEquals(o, f.replaceAll("-", "").trim());
+        }
+        for (final String f : invalidLeitwegFormat) {
+            assertNull(VALIDATOR.validate(f));
         }
     }
 
